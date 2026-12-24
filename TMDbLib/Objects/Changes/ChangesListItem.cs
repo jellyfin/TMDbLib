@@ -20,4 +20,11 @@ public class ChangesListItem
     [JsonPropertyName("id")]
     [JsonConverter(typeof(TmdbNullIntAsZero))]
     public int Id { get; set; }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether the item is flagged as softcore content.
+    /// </summary>
+    /// <remarks>Like <see cref="Adult"/>, this is null for items that have since been deleted.</remarks>
+    [JsonPropertyName("softcore")]
+    public bool? Softcore { get; set; }
 }

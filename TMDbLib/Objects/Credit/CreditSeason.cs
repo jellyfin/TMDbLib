@@ -1,5 +1,6 @@
 using System;
 using System.Text.Json.Serialization;
+using TMDbLib.Objects.General;
 
 namespace TMDbLib.Objects.Credit;
 
@@ -25,6 +26,12 @@ public class CreditSeason
     /// </summary>
     [JsonPropertyName("id")]
     public int Id { get; set; }
+
+    /// <summary>
+    /// Gets or sets the media type.
+    /// </summary>
+    [JsonPropertyName("media_type")]
+    public MediaType MediaType { get; set; }
 
     /// <summary>
     /// Gets or sets the season name.
@@ -55,4 +62,10 @@ public class CreditSeason
     /// </summary>
     [JsonPropertyName("show_id")]
     public int ShowId { get; set; }
+
+    /// <summary>
+    /// Gets or sets the average vote score.
+    /// </summary>
+    [JsonPropertyName("vote_average")]
+    public double VoteAverage { get; set; }
 }

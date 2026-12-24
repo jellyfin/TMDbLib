@@ -22,4 +22,11 @@ public class ChangeItemDeleted : ChangeItemBase
     [JsonPropertyName("original_value")]
     [JsonConverter(typeof(TmdbChangeValueConverter))]
     public object? OriginalValue { get; set; }
+
+    /// <summary>
+    /// Gets or sets the value after the deletion. TMDb usually omits this, and otherwise sends an empty value.
+    /// </summary>
+    [JsonPropertyName("value")]
+    [JsonConverter(typeof(TmdbChangeValueConverter))]
+    public object? Value { get; set; }
 }

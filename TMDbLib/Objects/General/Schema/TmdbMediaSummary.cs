@@ -48,6 +48,12 @@ public class TmdbMediaSummary : TmdbEntity
     public string? PosterPath { get; set; }
 
     /// <summary>
+    /// Gets or sets a value indicating whether the media is flagged as softcore content.
+    /// </summary>
+    [JsonPropertyName("softcore")]
+    public bool Softcore { get; set; }
+
+    /// <summary>
     /// Gets or sets the average vote score.
     /// </summary>
     [JsonPropertyName("vote_average")]

@@ -26,6 +26,12 @@ public class Movie
     public bool Adult { get; set; }
 
     /// <summary>
+    /// Gets or sets a value indicating whether the movie is flagged as softcore content.
+    /// </summary>
+    [JsonPropertyName("softcore")]
+    public bool Softcore { get; set; }
+
+    /// <summary>
     /// Gets or sets the alternative titles.
     /// </summary>
     [JsonPropertyName("alternative_titles")]

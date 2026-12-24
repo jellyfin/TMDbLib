@@ -119,6 +119,12 @@ public class CreditMedia
     public List<CreditSeason>? Seasons { get; set; }
 
     /// <summary>
+    /// Gets or sets a value indicating whether the media is flagged as softcore content.
+    /// </summary>
+    [JsonPropertyName("softcore")]
+    public bool Softcore { get; set; }
+
+    /// <summary>
     /// Gets or sets the title (movie).
     /// </summary>
     [JsonPropertyName("title")]

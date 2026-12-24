@@ -46,6 +46,12 @@ public class TaggedImage
     public string? Iso_639_1 { get; set; }
 
     /// <summary>
+    /// Gets or sets the country code, e.g. US.
+    /// </summary>
+    [JsonPropertyName("iso_3166_1")]
+    public string? Iso_3166_1 { get; set; }
+
+    /// <summary>
     /// Gets or sets the media item this image is from.
     /// </summary>
     [JsonPropertyName("media")]

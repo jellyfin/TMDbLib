@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using TMDbLib.Objects.General;
 
@@ -8,6 +9,12 @@ namespace TMDbLib.Objects.Lists;
 /// </summary>
 public class AccountList : TMDbList
 {
+    /// <summary>
+    /// Gets or sets when the list was created.
+    /// </summary>
+    [JsonPropertyName("created_at")]
+    public DateTime? CreatedAt { get; set; }
+
     /// <summary>
     /// Gets or sets the media type of the list.
     /// </summary>

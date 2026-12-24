@@ -17,6 +17,13 @@ public class ChangeItemAdded : ChangeItemBase
     }
 
     /// <summary>
+    /// Gets or sets the value before the addition. TMDb usually omits this, and otherwise sends an empty value.
+    /// </summary>
+    [JsonPropertyName("original_value")]
+    [JsonConverter(typeof(TmdbChangeValueConverter))]
+    public object? OriginalValue { get; set; }
+
+    /// <summary>
     /// Gets or sets the value that was added.
     /// </summary>
     [JsonPropertyName("value")]

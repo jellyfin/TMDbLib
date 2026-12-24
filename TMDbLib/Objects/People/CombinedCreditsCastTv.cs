@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using TMDbLib.Objects.General.Schema;
 
@@ -25,6 +26,12 @@ public class CombinedCreditsCastTv : TmdbTvSummary, ICastCredit, ITvCreditExtras
     /// </summary>
     [JsonPropertyName("episode_count")]
     public int EpisodeCount { get; set; }
+
+    /// <summary>
+    /// Gets or sets the air date of the first episode the person is credited for.
+    /// </summary>
+    [JsonPropertyName("first_credit_air_date")]
+    public DateTime? FirstCreditAirDate { get; set; }
 
     /// <summary>
     /// Gets or sets the order in the cast list.
