@@ -65,7 +65,7 @@ jobs:
 
     - name: "Github packages: Cleanup"
       if: github.ref == 'refs/heads/master'
-      uses: stripethree/gpr-janitor@a6c93f1490fdf96130889800c95f61d1c2cf7ec6 # dist
+      uses: stripethree/gpr-janitor@3e3653e4485af3bce7a46e47f574082eea0b1fcb # dist
       with:
         token: ${{ secrets.GITHUB_TOKEN }}
         package-name: TMDbLib
