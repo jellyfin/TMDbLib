@@ -156,6 +156,7 @@ public partial class TMDbClient
             req.AddParameter("language", language);
         }
 
+        includeImageLanguage ??= DefaultImageLanguage;
         if (!string.IsNullOrWhiteSpace(includeImageLanguage))
         {
             req.AddParameter("include_image_language", includeImageLanguage);
