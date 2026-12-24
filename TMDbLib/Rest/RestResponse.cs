@@ -32,7 +32,13 @@ internal class RestResponse : IDisposable
 
     public string? GetHeader(string name, string? @default = null)
     {
-        return _response?.Headers.GetValues(name).FirstOrDefault() ?? @default;
+        // GetValues throws when the header is missing, so it can't be used to fall back to the default.
+        if (_response is null || !_response.Headers.TryGetValues(name, out var values))
+        {
+            return @default;
+        }
+
+        return values.FirstOrDefault() ?? @default;
     }
 
     public virtual void Dispose()

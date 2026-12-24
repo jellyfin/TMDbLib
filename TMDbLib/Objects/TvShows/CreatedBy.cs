@@ -27,6 +27,12 @@ public class CreatedBy
     public string? Name { get; set; }
 
     /// <summary>
+    /// Gets or sets the original (untranslated) name.
+    /// </summary>
+    [JsonPropertyName("original_name")]
+    public string? OriginalName { get; set; }
+
+    /// <summary>
     /// Gets or sets the gender.
     /// </summary>
     [JsonPropertyName("gender")]

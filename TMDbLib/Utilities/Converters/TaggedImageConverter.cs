@@ -57,6 +57,11 @@ internal class TaggedImageConverter : JsonConverter<TaggedImage>
             result.Iso_639_1 = iso.GetString();
         }
 
+        if (element.TryGetProperty("iso_3166_1", out var isoCountry))
+        {
+            result.Iso_3166_1 = isoCountry.GetString();
+        }
+
         if (element.TryGetProperty("media_type", out var mediaTypeElement))
         {
             result.MediaType = mediaTypeElement.Deserialize((JsonTypeInfo<MediaType>)options.GetTypeInfo(typeof(MediaType)));
@@ -107,6 +112,7 @@ internal class TaggedImageConverter : JsonConverter<TaggedImage>
         writer.WriteString("id", value.Id);
         writer.WriteString("image_type", value.ImageType);
         writer.WriteString("iso_639_1", value.Iso_639_1);
+        writer.WriteString("iso_3166_1", value.Iso_3166_1);
 
         writer.WritePropertyName("media_type");
         JsonSerializer.Serialize(writer, value.MediaType, options.GetTypeInfo(typeof(MediaType)));

@@ -44,6 +44,12 @@ public class TranslationData
     public string? HomePage { get; set; }
 
     /// <summary>
+    /// Gets or sets a value indicating whether this is the primary translation. Only returned for people.
+    /// </summary>
+    [JsonPropertyName("primary")]
+    public bool? Primary { get; set; }
+
+    /// <summary>
     /// Gets or sets the translated tagline.
     /// </summary>
     [JsonPropertyName("tagline")]

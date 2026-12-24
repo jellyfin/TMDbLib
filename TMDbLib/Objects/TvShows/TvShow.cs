@@ -22,6 +22,12 @@ public class TvShow
     public bool Adult { get; set; }
 
     /// <summary>
+    /// Gets or sets a value indicating whether the TV show is flagged as softcore content.
+    /// </summary>
+    [JsonPropertyName("softcore")]
+    public bool Softcore { get; set; }
+
+    /// <summary>
     /// Gets or sets the account states.
     /// </summary>
     [JsonPropertyName("account_states")]

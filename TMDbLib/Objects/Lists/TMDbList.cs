@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 
 namespace TMDbLib.Objects.Lists;
@@ -7,6 +8,18 @@ namespace TMDbLib.Objects.Lists;
 /// </summary>
 public abstract class TMDbList
 {
+    /// <summary>
+    /// Gets or sets the average rating of the items in the list.
+    /// </summary>
+    [JsonPropertyName("average_rating")]
+    public double AverageRating { get; set; }
+
+    /// <summary>
+    /// Gets or sets the backdrop image path.
+    /// </summary>
+    [JsonPropertyName("backdrop_path")]
+    public string? BackdropPath { get; set; }
+
     /// <summary>
     /// Gets or sets the description of the list.
     /// </summary>
@@ -48,4 +61,28 @@ public abstract class TMDbList
     /// </summary>
     [JsonPropertyName("poster_path")]
     public string? PosterPath { get; set; }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether the list is public.
+    /// </summary>
+    [JsonPropertyName("public")]
+    public bool Public { get; set; }
+
+    /// <summary>
+    /// Gets or sets the combined revenue of the items in the list.
+    /// </summary>
+    [JsonPropertyName("revenue")]
+    public long Revenue { get; set; }
+
+    /// <summary>
+    /// Gets or sets the combined runtime of the items in the list, in minutes.
+    /// </summary>
+    [JsonPropertyName("runtime")]
+    public int Runtime { get; set; }
+
+    /// <summary>
+    /// Gets or sets when the list was last updated.
+    /// </summary>
+    [JsonPropertyName("updated_at")]
+    public DateTime? UpdatedAt { get; set; }
 }

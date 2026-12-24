@@ -133,9 +133,10 @@ public partial class TMDbClient
     /// <param name="extraMethods">Additional methods to append to the response.</param>
     /// <param name="language">The ISO 639-1 language code.</param>
     /// <param name="includeImageLanguage">Comma-separated ISO 639-1 codes for image languages.</param>
+    /// <param name="includeVideoLanguage">Comma-separated ISO 639-1 codes for video languages to include besides <paramref name="language"/> (e.g. "en,de"). Only applies when appending videos.</param>
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>The TV show.</returns>
-    public async Task<TvShow?> GetTvShowAsync(int id, TvShowMethods extraMethods = TvShowMethods.Undefined, string? language = null, string? includeImageLanguage = null, CancellationToken cancellationToken = default)
+    public async Task<TvShow?> GetTvShowAsync(int id, TvShowMethods extraMethods = TvShowMethods.Undefined, string? language = null, string? includeImageLanguage = null, string? includeVideoLanguage = null, CancellationToken cancellationToken = default)
     {
         if (extraMethods.HasFlag(TvShowMethods.AccountStates))
         {
@@ -156,9 +157,15 @@ public partial class TMDbClient
             req.AddParameter("language", language);
         }
 
+        includeImageLanguage ??= DefaultImageLanguage;
         if (!string.IsNullOrWhiteSpace(includeImageLanguage))
         {
             req.AddParameter("include_image_language", includeImageLanguage);
+        }
+
+        if (!string.IsNullOrWhiteSpace(includeVideoLanguage))
+        {
+            req.AddParameter("include_video_language", includeVideoLanguage);
         }
 
         var appends = string.Join(
@@ -368,7 +375,7 @@ public partial class TMDbClient
     /// <param name="page">The page number. Use -1 for the default.</param>
     /// <param name="language">The ISO 639-1 language code.</param>
     /// <param name="cancellationToken">Cancellation token.</param>
-    /// <returns>Basic info for popular TV shows; use <see cref="GetTvShowAsync(int, TvShowMethods, string, string, CancellationToken)"/> for details.</returns>
+    /// <returns>Basic info for popular TV shows; use <see cref="GetTvShowAsync(int, TvShowMethods, string, string, string, CancellationToken)"/> for details.</returns>
     public async Task<SearchContainer<SearchTv>?> GetTvShowPopularAsync(int page = -1, string? language = null, CancellationToken cancellationToken = default)
     {
         return await GetTvShowListInternal(page, language, "popular", cancellationToken).ConfigureAwait(false);
@@ -430,7 +437,7 @@ public partial class TMDbClient
     /// <param name="page">The page number. Use -1 for the default.</param>
     /// <param name="language">The ISO 639-1 language code.</param>
     /// <param name="cancellationToken">Cancellation token.</param>
-    /// <returns>Basic info for top-rated TV shows; use <see cref="GetTvShowAsync(int, TvShowMethods, string, string, CancellationToken)"/> for details.</returns>
+    /// <returns>Basic info for top-rated TV shows; use <see cref="GetTvShowAsync(int, TvShowMethods, string, string, string, CancellationToken)"/> for details.</returns>
     public async Task<SearchContainer<SearchTv>?> GetTvShowTopRatedAsync(int page = -1, string? language = null, CancellationToken cancellationToken = default)
     {
         return await GetTvShowListInternal(page, language, "top_rated", cancellationToken).ConfigureAwait(false);
@@ -452,11 +459,12 @@ public partial class TMDbClient
     /// </summary>
     /// <param name="id">The TMDb id of the TV show.</param>
     /// <param name="includeMediaLanguage">Comma-separated ISO 639-1 codes for video languages.</param>
+    /// <param name="language">The ISO 639-1 language code.</param>
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>The TV show's videos.</returns>
-    public async Task<ResultContainer<Video>?> GetTvShowVideosAsync(int id, string? includeMediaLanguage = null, CancellationToken cancellationToken = default)
+    public async Task<ResultContainer<Video>?> GetTvShowVideosAsync(int id, string? includeMediaLanguage = null, string? language = null, CancellationToken cancellationToken = default)
     {
-        return await GetTvShowMethodInternal<ResultContainer<Video>>(id, TvShowMethods.Videos, includeMediaLanguage: includeMediaLanguage, cancellationToken: cancellationToken).ConfigureAwait(false);
+        return await GetTvShowMethodInternal<ResultContainer<Video>>(id, TvShowMethods.Videos, language: language, includeMediaLanguage: includeMediaLanguage, cancellationToken: cancellationToken).ConfigureAwait(false);
     }
 
     /// <summary>
