@@ -25,6 +25,7 @@ public sealed partial class TMDbClient
         string? country = null,
         string? language = null,
         string? includeImageLanguage = null,
+        string? includeVideoLanguage = null,
         int page = 0,
         CancellationToken cancellationToken = default)
         where T : new()
@@ -56,6 +57,12 @@ public sealed partial class TMDbClient
             {
                 req.AddParameter("include_image_language", includeImageLanguage);
             }
+        }
+
+        // Missing from the TMDb OpenAPI spec, but honored by the API like it is for the TV endpoints.
+        if (movieMethod == MovieMethods.Videos && !string.IsNullOrWhiteSpace(includeVideoLanguage))
+        {
+            req.AddParameter("include_video_language", includeVideoLanguage);
         }
 
         if (page >= 1)
@@ -122,7 +129,7 @@ public sealed partial class TMDbClient
     /// <exception cref="UserSessionRequiredException">Thrown when no user session is assigned, see remarks.</exception>
     public async Task<Movie?> GetMovieAsync(int movieId, MovieMethods extraMethods = MovieMethods.Undefined, CancellationToken cancellationToken = default)
     {
-        return await GetMovieAsync(movieId, DefaultLanguage, null, extraMethods, cancellationToken).ConfigureAwait(false);
+        return await GetMovieAsync(movieId, DefaultLanguage, null, extraMethods, cancellationToken: cancellationToken).ConfigureAwait(false);
     }
 
     /// <summary>
@@ -136,7 +143,7 @@ public sealed partial class TMDbClient
     /// <exception cref="UserSessionRequiredException">Thrown when no user session is assigned, see remarks.</exception>
     public async Task<Movie?> GetMovieAsync(string imdbId, MovieMethods extraMethods = MovieMethods.Undefined, CancellationToken cancellationToken = default)
     {
-        return await GetMovieAsync(imdbId, DefaultLanguage, null, extraMethods, cancellationToken).ConfigureAwait(false);
+        return await GetMovieAsync(imdbId, DefaultLanguage, null, extraMethods, cancellationToken: cancellationToken).ConfigureAwait(false);
     }
 
     /// <summary>
@@ -146,13 +153,14 @@ public sealed partial class TMDbClient
     /// <param name="language">The ISO 639-1 language code.</param>
     /// <param name="includeImageLanguage">Comma-separated ISO 639-1 codes for image languages.</param>
     /// <param name="extraMethods">Additional methods to append to the response.</param>
+    /// <param name="includeVideoLanguage">Comma-separated ISO 639-1 codes for video languages to include besides <paramref name="language"/> (e.g. "en,de"). Only applies when appending videos.</param>
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>The movie, or null if not found.</returns>
     /// <remarks>Requires a valid user session when specifying the extra method 'AccountStates' flag.</remarks>
     /// <exception cref="UserSessionRequiredException">Thrown when no user session is assigned, see remarks.</exception>
-    public async Task<Movie?> GetMovieAsync(int movieId, string? language, string? includeImageLanguage = null, MovieMethods extraMethods = MovieMethods.Undefined, CancellationToken cancellationToken = default)
+    public async Task<Movie?> GetMovieAsync(int movieId, string? language, string? includeImageLanguage = null, MovieMethods extraMethods = MovieMethods.Undefined, string? includeVideoLanguage = null, CancellationToken cancellationToken = default)
     {
-        return await GetMovieAsync(movieId.ToString(CultureInfo.InvariantCulture), language, includeImageLanguage, extraMethods, cancellationToken).ConfigureAwait(false);
+        return await GetMovieAsync(movieId.ToString(CultureInfo.InvariantCulture), language, includeImageLanguage, extraMethods, includeVideoLanguage, cancellationToken).ConfigureAwait(false);
     }
 
     /// <summary>
@@ -162,11 +170,12 @@ public sealed partial class TMDbClient
     /// <param name="language">The ISO 639-1 language code.</param>
     /// <param name="includeImageLanguage">Comma-separated ISO 639-1 codes for image languages.</param>
     /// <param name="extraMethods">Additional methods to append to the response.</param>
+    /// <param name="includeVideoLanguage">Comma-separated ISO 639-1 codes for video languages to include besides <paramref name="language"/> (e.g. "en,de"). Only applies when appending videos.</param>
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>The movie, or null if not found.</returns>
     /// <remarks>Requires a valid user session when specifying the extra method 'AccountStates' flag.</remarks>
     /// <exception cref="UserSessionRequiredException">Thrown when no user session is assigned, see remarks.</exception>
-    public async Task<Movie?> GetMovieAsync(string imdbId, string? language, string? includeImageLanguage = null, MovieMethods extraMethods = MovieMethods.Undefined, CancellationToken cancellationToken = default)
+    public async Task<Movie?> GetMovieAsync(string imdbId, string? language, string? includeImageLanguage = null, MovieMethods extraMethods = MovieMethods.Undefined, string? includeVideoLanguage = null, CancellationToken cancellationToken = default)
     {
         if (extraMethods.HasFlag(MovieMethods.AccountStates))
         {
@@ -190,6 +199,11 @@ public sealed partial class TMDbClient
         if (includeImageLanguage is not null)
         {
             req.AddParameter("include_image_language", includeImageLanguage);
+        }
+
+        if (!string.IsNullOrWhiteSpace(includeVideoLanguage))
+        {
+            req.AddParameter("include_video_language", includeVideoLanguage);
         }
 
         var appends = string.Join(
@@ -597,11 +611,12 @@ public sealed partial class TMDbClient
     /// </summary>
     /// <param name="movieId">The TMDb id of the movie.</param>
     /// <param name="language">The ISO 639-1 language code.</param>
+    /// <param name="includeVideoLanguage">Comma-separated ISO 639-1 codes for video languages to include besides <paramref name="language"/> (e.g. "en,de").</param>
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>The movie's videos.</returns>
-    public async Task<ResultContainer<Video>?> GetMovieVideosAsync(int movieId, string? language = null, CancellationToken cancellationToken = default)
+    public async Task<ResultContainer<Video>?> GetMovieVideosAsync(int movieId, string? language = null, string? includeVideoLanguage = null, CancellationToken cancellationToken = default)
     {
-        return await GetMovieMethodInternal<ResultContainer<Video>>(movieId, MovieMethods.Videos, language: language, cancellationToken: cancellationToken).ConfigureAwait(false);
+        return await GetMovieMethodInternal<ResultContainer<Video>>(movieId, MovieMethods.Videos, language: language, includeVideoLanguage: includeVideoLanguage, cancellationToken: cancellationToken).ConfigureAwait(false);
     }
 
     /// <summary>

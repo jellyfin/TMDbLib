@@ -15,7 +15,7 @@ namespace TMDbLib.Client;
 
 public partial class TMDbClient
 {
-    private async Task<T?> GetTvSeasonMethodInternal<T>(int tvShowId, int seasonNumber, TvSeasonMethods tvShowMethod, string? language = null, string? includeImageLanguage = null, CancellationToken cancellationToken = default)
+    private async Task<T?> GetTvSeasonMethodInternal<T>(int tvShowId, int seasonNumber, TvSeasonMethods tvShowMethod, string? language = null, string? includeMediaLanguage = null, CancellationToken cancellationToken = default)
         where T : new()
     {
         var req = _client.Create("tv/{id}/season/{season_number}/{method}");
@@ -36,16 +36,16 @@ public partial class TMDbClient
 
         if (tvShowMethod == TvSeasonMethods.Images)
         {
-            includeImageLanguage ??= DefaultImageLanguage;
+            includeMediaLanguage ??= DefaultImageLanguage;
         }
 
-        if (!string.IsNullOrWhiteSpace(includeImageLanguage))
+        if (!string.IsNullOrWhiteSpace(includeMediaLanguage))
         {
             // Videos endpoint expects `include_video_language`; only images endpoint uses `include_image_language`.
             var key = tvShowMethod == TvSeasonMethods.Videos
                 ? "include_video_language"
                 : "include_image_language";
-            req.AddParameter(key, includeImageLanguage);
+            req.AddParameter(key, includeMediaLanguage);
         }
 
         var response = await req.GetOfT<T>(cancellationToken).ConfigureAwait(false);
@@ -84,9 +84,10 @@ public partial class TMDbClient
     /// <param name="extraMethods">Additional methods to append to the response.</param>
     /// <param name="language">The ISO 639-1 language code.</param>
     /// <param name="includeImageLanguage">Comma-separated ISO 639-1 codes for image languages.</param>
+    /// <param name="includeVideoLanguage">Comma-separated ISO 639-1 codes for video languages to include besides <paramref name="language"/> (e.g. "en,de"). Only applies when appending videos.</param>
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>The season.</returns>
-    public async Task<TvSeason?> GetTvSeasonAsync(int tvShowId, int seasonNumber, TvSeasonMethods extraMethods = TvSeasonMethods.Undefined, string? language = null, string? includeImageLanguage = null, CancellationToken cancellationToken = default)
+    public async Task<TvSeason?> GetTvSeasonAsync(int tvShowId, int seasonNumber, TvSeasonMethods extraMethods = TvSeasonMethods.Undefined, string? language = null, string? includeImageLanguage = null, string? includeVideoLanguage = null, CancellationToken cancellationToken = default)
     {
         if (extraMethods.HasFlag(TvSeasonMethods.AccountStates))
         {
@@ -112,6 +113,11 @@ public partial class TMDbClient
         if (!string.IsNullOrWhiteSpace(includeImageLanguage))
         {
             req.AddParameter("include_image_language", includeImageLanguage);
+        }
+
+        if (!string.IsNullOrWhiteSpace(includeVideoLanguage))
+        {
+            req.AddParameter("include_video_language", includeVideoLanguage);
         }
 
         var appends = string.Join(
@@ -218,7 +224,7 @@ public partial class TMDbClient
     /// <returns>The season's posters.</returns>
     public async Task<PosterImages?> GetTvSeasonImagesAsync(int tvShowId, int seasonNumber, string? language = null, string? includeImageLanguage = null, CancellationToken cancellationToken = default)
     {
-        return await GetTvSeasonMethodInternal<PosterImages>(tvShowId, seasonNumber, TvSeasonMethods.Images, language: language, includeImageLanguage: includeImageLanguage, cancellationToken: cancellationToken).ConfigureAwait(false);
+        return await GetTvSeasonMethodInternal<PosterImages>(tvShowId, seasonNumber, TvSeasonMethods.Images, language: language, includeMediaLanguage: includeImageLanguage, cancellationToken: cancellationToken).ConfigureAwait(false);
     }
 
     /// <summary>
@@ -227,11 +233,12 @@ public partial class TMDbClient
     /// <param name="tvShowId">The TMDb id of the TV show.</param>
     /// <param name="seasonNumber">The season number. Use 0 for specials.</param>
     /// <param name="language">The ISO 639-1 language code.</param>
+    /// <param name="includeVideoLanguage">Comma-separated ISO 639-1 codes for video languages to include besides <paramref name="language"/> (e.g. "en,de").</param>
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>The season's videos.</returns>
-    public async Task<ResultContainer<Video>?> GetTvSeasonVideosAsync(int tvShowId, int seasonNumber, string? language = null, CancellationToken cancellationToken = default)
+    public async Task<ResultContainer<Video>?> GetTvSeasonVideosAsync(int tvShowId, int seasonNumber, string? language = null, string? includeVideoLanguage = null, CancellationToken cancellationToken = default)
     {
-        return await GetTvSeasonMethodInternal<ResultContainer<Video>>(tvShowId, seasonNumber, TvSeasonMethods.Videos, language: language, cancellationToken: cancellationToken).ConfigureAwait(false);
+        return await GetTvSeasonMethodInternal<ResultContainer<Video>>(tvShowId, seasonNumber, TvSeasonMethods.Videos, language: language, includeMediaLanguage: includeVideoLanguage, cancellationToken: cancellationToken).ConfigureAwait(false);
     }
 
     /// <summary>
